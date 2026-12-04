@@ -1,0 +1,676 @@
+@prefix : <https://github.com/singavarapulokeshchowdary/Ontology-/whisky#> .
+@prefix wh: <https://github.com/singavarapulokeshchowdary/Ontology-/whisky#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix schema: <http://schema.org/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@base <https://github.com/singavarapulokeshchowdary/Ontology-/whisky#> .
+
+<https://github.com/singavarapulokeshchowdary/Ontology-/whisky> rdf:type owl:Ontology ;
+                                                                 owl:versionIRI <https://github.com/singavarapulokeshchowdary/Ontology-/whisky/1.1.0> ;
+                                                                 dcterms:created "2026-12-01"^^xsd:date ;
+                                                                 dcterms:creator "Singavarapu Lokesh" ;
+                                                                 dcterms:description "An OWL 2 DL ontology describing Scottish whiskies, the distilleries that produce them, the regions they are located in, the casks used for maturation and flavour profiles. Defined classes (PeatedWhisky, AgedWhisky, SherryCaskedWhisky, IslayMalt) are classified automatically by a DL reasoner."@en ;
+                                                                 dcterms:isPartOf <https://github.com/singavarapulokeshchowdary/Ontology-> ;
+                                                                 dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+                                                                 dcterms:modified "2026-12-01"^^xsd:date ;
+                                                                 dcterms:provenance "Designed in Protege. Reference data compiled from public sources (Wikipedia, Wikidata, distillery websites). AI assistance (Claude) is documented in reflective-statement.md."@en ;
+                                                                 dcterms:title "Scottish Whisky Ontology"@en ;
+                                                                 vann:preferredNamespacePrefix "wh" ;
+                                                                 vann:preferredNamespaceUri "https://github.com/singavarapulokeshchowdary/Ontology-/whisky#" ;
+                                                                 rdfs:comment "Student ID: 2616963. Coursework for CMM304 Knowledge Modelling and Reasoning, Robert Gordon University, Academic Year 2026-27."@en ;
+                                                                 owl:versionInfo "1.1.0" .
+
+#################################################################
+#    Annotation properties
+#################################################################
+
+###  http://purl.org/dc/terms/created
+dcterms:created rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/creator
+dcterms:creator rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/description
+dcterms:description rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/isPartOf
+dcterms:isPartOf rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/license
+dcterms:license rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/modified
+dcterms:modified rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/provenance
+dcterms:provenance rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/source
+dcterms:source rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/dc/terms/title
+dcterms:title rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespacePrefix
+vann:preferredNamespacePrefix rdf:type owl:AnnotationProperty .
+
+
+###  http://purl.org/vocab/vann/preferredNamespaceUri
+vann:preferredNamespaceUri rdf:type owl:AnnotationProperty .
+
+
+###  http://www.w3.org/2004/02/skos/core#definition
+skos:definition rdf:type owl:AnnotationProperty .
+
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#date
+xsd:date rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#containsDistillery
+wh:containsDistillery rdf:type owl:ObjectProperty ;
+                      owl:inverseOf wh:locatedIn ;
+                      rdfs:label "containsDistillery"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#hasFlavour
+wh:hasFlavour rdf:type owl:ObjectProperty ;
+              rdfs:domain wh:Whisky ;
+              rdfs:range wh:FlavourProfile ;
+              rdfs:label "hasFlavour"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#locatedIn
+wh:locatedIn rdf:type owl:ObjectProperty ;
+             rdfs:domain wh:Distillery ;
+             rdfs:range wh:Region ;
+             rdfs:label "locatedIn"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#maturedIn
+wh:maturedIn rdf:type owl:ObjectProperty ;
+             rdfs:domain wh:Whisky ;
+             rdfs:range wh:CaskType ;
+             rdfs:label "maturedIn"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#producedBy
+wh:producedBy rdf:type owl:ObjectProperty ;
+              owl:inverseOf wh:produces ;
+              rdfs:domain wh:Whisky ;
+              rdfs:range wh:Distillery ;
+              rdfs:label "producedBy"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#produces
+wh:produces rdf:type owl:ObjectProperty ;
+            rdfs:label "produces"@en .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://schema.org/name
+schema:name rdf:type owl:DatatypeProperty .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#abv
+wh:abv rdf:type owl:DatatypeProperty ,
+                owl:FunctionalProperty ;
+       rdfs:domain wh:Whisky ;
+       rdfs:range xsd:decimal ;
+       rdfs:comment "Alcohol by volume, as a percentage."@en ;
+       rdfs:label "abv"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#ageYears
+wh:ageYears rdf:type owl:DatatypeProperty ,
+                     owl:FunctionalProperty ;
+            rdfs:domain wh:Whisky ;
+            rdfs:range xsd:integer ;
+            rdfs:comment "Age statement in years."@en ;
+            rdfs:label "ageYears"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#distilleryName
+wh:distilleryName rdf:type owl:DatatypeProperty ;
+                  rdfs:subPropertyOf schema:name ;
+                  rdf:type owl:FunctionalProperty ;
+                  rdfs:domain wh:Distillery ;
+                  rdfs:range xsd:string ;
+                  rdfs:label "distilleryName"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#foundedYear
+wh:foundedYear rdf:type owl:DatatypeProperty ,
+                        owl:FunctionalProperty ;
+               rdfs:domain wh:Distillery ;
+               rdfs:range xsd:integer ;
+               rdfs:label "foundedYear"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#peatLevel
+wh:peatLevel rdf:type owl:DatatypeProperty ,
+                      owl:FunctionalProperty ;
+             rdfs:domain wh:Whisky ;
+             rdfs:range [ rdf:type rdfs:Datatype ;
+                          owl:oneOf [ rdf:type rdf:List ;
+                                      rdf:first "Heavy" ;
+                                      rdf:rest [ rdf:type rdf:List ;
+                                                 rdf:first "Light" ;
+                                                 rdf:rest [ rdf:type rdf:List ;
+                                                            rdf:first "Medium" ;
+                                                            rdf:rest [ rdf:type rdf:List ;
+                                                                       rdf:first "Unpeated" ;
+                                                                       rdf:rest rdf:nil
+                                                                     ]
+                                                          ]
+                                               ]
+                                    ]
+                        ] ;
+             rdfs:comment "One of: Unpeated, Light, Medium, Heavy."@en ;
+             rdfs:label "peatLevel"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#whiskyName
+wh:whiskyName rdf:type owl:DatatypeProperty ;
+              rdfs:subPropertyOf schema:name ;
+              rdf:type owl:FunctionalProperty ;
+              rdfs:domain wh:Whisky ;
+              rdfs:range xsd:string ;
+              rdfs:label "whiskyName"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#wikidataEntity
+wh:wikidataEntity rdf:type owl:DatatypeProperty ;
+                  rdfs:domain wh:Distillery ;
+                  rdfs:range xsd:anyURI ;
+                  rdfs:comment "Wikidata entity URI, used for SPARQL federation."@en ;
+                  rdfs:label "wikidataEntity"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://schema.org/Organization
+schema:Organization rdf:type owl:Class .
+
+
+###  http://schema.org/Place
+schema:Place rdf:type owl:Class .
+
+
+###  http://schema.org/Product
+schema:Product rdf:type owl:Class .
+
+
+###  http://www.w3.org/2004/02/skos/core#Concept
+skos:Concept rdf:type owl:Class .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#AgedWhisky
+wh:AgedWhisky rdf:type owl:Class ;
+              owl:equivalentClass [ owl:intersectionOf ( wh:Whisky
+                                                         [ rdf:type owl:Restriction ;
+                                                           owl:onProperty wh:ageYears ;
+                                                           owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                owl:onDatatype xsd:integer ;
+                                                                                owl:withRestrictions ( [ xsd:minInclusive 12
+                                                                                                       ]
+                                                                                                     )
+                                                                              ]
+                                                         ]
+                                                       ) ;
+                                    rdf:type owl:Class
+                                  ] ;
+              rdfs:label "AgedWhisky"@en ;
+              skos:definition "A whisky with an age statement of 12 years or more."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#BlendedWhisky
+wh:BlendedWhisky rdf:type owl:Class ;
+                 rdfs:subClassOf wh:Whisky ;
+                 rdfs:label "BlendedWhisky"@en ;
+                 skos:definition "A whisky blended from malt and grain whiskies."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#CampbeltownDistillery
+wh:CampbeltownDistillery rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( wh:Distillery
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty wh:locatedIn ;
+                                                                      owl:hasValue wh:Campbeltown
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] ;
+                         rdfs:label "CampbeltownDistillery"@en ;
+                         skos:definition "A distillery located in Campbeltown."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#CaskType
+wh:CaskType rdf:type owl:Class ;
+            rdfs:label "CaskType"@en ;
+            skos:definition "The kind of cask a whisky is matured in."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Distillery
+wh:Distillery rdf:type owl:Class ;
+              rdfs:subClassOf schema:Organization ,
+                              [ rdf:type owl:Restriction ;
+                                owl:onProperty wh:locatedIn ;
+                                owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                                owl:onClass wh:Region
+                              ] ;
+              rdfs:label "Distillery"@en ;
+              skos:definition "A site where whisky is distilled."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#FlavourProfile
+wh:FlavourProfile rdf:type owl:Class ;
+                  rdfs:subClassOf skos:Concept ;
+                  rdfs:label "FlavourProfile"@en ;
+                  skos:definition "A flavour descriptor used to characterise a whisky."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#FortifiedWineCask
+wh:FortifiedWineCask rdf:type owl:Class ;
+                     rdfs:subClassOf wh:CaskType ;
+                     rdfs:label "FortifiedWineCask"@en ;
+                     skos:definition "A cask previously holding a fortified wine (Sherry, Port, Madeira)."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#GrainWhisky
+wh:GrainWhisky rdf:type owl:Class ;
+               rdfs:subClassOf wh:Whisky ;
+               rdfs:label "GrainWhisky"@en ;
+               skos:definition "A whisky made mainly from grains other than malted barley."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#HighStrengthWhisky
+wh:HighStrengthWhisky rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( wh:Whisky
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty wh:abv ;
+                                                                   owl:someValuesFrom [ rdf:type rdfs:Datatype ;
+                                                                                        owl:onDatatype xsd:decimal ;
+                                                                                        owl:withRestrictions ( [ xsd:minInclusive 46.0
+                                                                                                               ]
+                                                                                                             )
+                                                                                      ]
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:label "HighStrengthWhisky"@en ;
+                      skos:definition "A whisky bottled at 46.0 % ABV or higher."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#HighlandDistillery
+wh:HighlandDistillery rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( wh:Distillery
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty wh:locatedIn ;
+                                                                   owl:hasValue wh:Highland
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:label "HighlandDistillery"@en ;
+                      skos:definition "A distillery located in Highland."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#IslandsDistillery
+wh:IslandsDistillery rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( wh:Distillery
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty wh:locatedIn ;
+                                                                  owl:hasValue wh:Islands
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] ;
+                     rdfs:label "IslandsDistillery"@en ;
+                     skos:definition "A distillery located in Islands."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#IslayDistillery
+wh:IslayDistillery rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( wh:Distillery
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty wh:locatedIn ;
+                                                                owl:hasValue wh:Islay
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:label "IslayDistillery"@en ;
+                   skos:definition "A distillery located in Islay."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#IslayMalt
+wh:IslayMalt rdf:type owl:Class ;
+             owl:equivalentClass [ owl:intersectionOf ( wh:SingleMalt
+                                                        [ rdf:type owl:Restriction ;
+                                                          owl:onProperty wh:producedBy ;
+                                                          owl:someValuesFrom [ owl:intersectionOf ( wh:Distillery
+                                                                                                    [ rdf:type owl:Restriction ;
+                                                                                                      owl:onProperty wh:locatedIn ;
+                                                                                                      owl:hasValue wh:Islay
+                                                                                                    ]
+                                                                                                  ) ;
+                                                                               rdf:type owl:Class
+                                                                             ]
+                                                        ]
+                                                      ) ;
+                                   rdf:type owl:Class
+                                 ] ;
+             rdfs:label "IslayMalt"@en ;
+             skos:definition "A single malt produced by a distillery located in Islay."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#LowlandDistillery
+wh:LowlandDistillery rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( wh:Distillery
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty wh:locatedIn ;
+                                                                  owl:hasValue wh:Lowland
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] ;
+                     rdfs:label "LowlandDistillery"@en ;
+                     skos:definition "A distillery located in Lowland."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#MultiCaskWhisky
+wh:MultiCaskWhisky rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( wh:Whisky
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty wh:maturedIn ;
+                                                                owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                                                                owl:onClass wh:CaskType
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] ;
+                   rdfs:label "MultiCaskWhisky"@en ;
+                   skos:definition "A whisky matured in two or more cask types."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#PeatedWhisky
+wh:PeatedWhisky rdf:type owl:Class ;
+                owl:equivalentClass [ owl:intersectionOf ( wh:Whisky
+                                                           [ rdf:type owl:Restriction ;
+                                                             owl:onProperty wh:peatLevel ;
+                                                             owl:hasValue "Heavy"
+                                                           ]
+                                                         ) ;
+                                      rdf:type owl:Class
+                                    ] ;
+                rdfs:label "PeatedWhisky"@en ;
+                skos:definition "A whisky whose peat level is Heavy."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Region
+wh:Region rdf:type owl:Class ;
+          rdfs:subClassOf schema:Place ;
+          rdfs:label "Region"@en ;
+          skos:definition "A Scotch whisky producing region."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#SherryCaskedWhisky
+wh:SherryCaskedWhisky rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( wh:Whisky
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty wh:maturedIn ;
+                                                                   owl:hasValue wh:Sherry
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:label "SherryCaskedWhisky"@en ;
+                      skos:definition "A whisky matured in at least one Sherry cask."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#SingleMalt
+wh:SingleMalt rdf:type owl:Class ;
+              rdfs:subClassOf wh:Whisky ;
+              rdfs:label "SingleMalt"@en ;
+              skos:definition "A whisky made from malted barley at a single distillery."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#SmokyWhisky
+wh:SmokyWhisky rdf:type owl:Class ;
+               owl:equivalentClass [ owl:intersectionOf ( wh:Whisky
+                                                          [ rdf:type owl:Restriction ;
+                                                            owl:onProperty wh:hasFlavour ;
+                                                            owl:hasValue wh:Smoky
+                                                          ]
+                                                        ) ;
+                                     rdf:type owl:Class
+                                   ] ;
+               rdfs:label "SmokyWhisky"@en ;
+               skos:definition "A whisky with a Smoky flavour profile."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#SpeysideDistillery
+wh:SpeysideDistillery rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( wh:Distillery
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty wh:locatedIn ;
+                                                                   owl:hasValue wh:Speyside
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] ;
+                      rdfs:label "SpeysideDistillery"@en ;
+                      skos:definition "A distillery located in Speyside."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#SpiritCask
+wh:SpiritCask rdf:type owl:Class ;
+              rdfs:subClassOf wh:CaskType ;
+              rdfs:label "SpiritCask"@en ;
+              skos:definition "A cask previously holding a spirit (ex-Bourbon, Rum)."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Whisky
+wh:Whisky rdf:type owl:Class ;
+          rdfs:subClassOf schema:Product ,
+                          [ rdf:type owl:Restriction ;
+                            owl:onProperty wh:producedBy ;
+                            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                            owl:onClass wh:Distillery
+                          ] ;
+          rdfs:label "Whisky"@en ;
+          skos:definition "A bottled Scotch whisky product."@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#WineCask
+wh:WineCask rdf:type owl:Class ;
+            rdfs:subClassOf wh:CaskType ;
+            rdfs:label "WineCask"@en ;
+            skos:definition "A cask previously holding a table or dessert wine."@en .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Campbeltown
+wh:Campbeltown rdf:type owl:NamedIndividual ,
+                        wh:Region ;
+               rdfs:label "Campbeltown"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#ExBourbon
+wh:ExBourbon rdf:type owl:NamedIndividual ,
+                      wh:SpiritCask ;
+             rdfs:label "ExBourbon"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Floral
+wh:Floral rdf:type owl:NamedIndividual ,
+                   wh:FlavourProfile ;
+          rdfs:label "Floral"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Fruity
+wh:Fruity rdf:type owl:NamedIndividual ,
+                   wh:FlavourProfile ;
+          rdfs:label "Fruity"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Highland
+wh:Highland rdf:type owl:NamedIndividual ,
+                     wh:Region ;
+            rdfs:label "Highland"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Islands
+wh:Islands rdf:type owl:NamedIndividual ,
+                    wh:Region ;
+           rdfs:label "Islands"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Islay
+wh:Islay rdf:type owl:NamedIndividual ,
+                  wh:Region ;
+         rdfs:label "Islay"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Lowland
+wh:Lowland rdf:type owl:NamedIndividual ,
+                    wh:Region ;
+           rdfs:label "Lowland"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Madeira
+wh:Madeira rdf:type owl:NamedIndividual ,
+                    wh:FortifiedWineCask ;
+           rdfs:label "Madeira"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Malty
+wh:Malty rdf:type owl:NamedIndividual ,
+                  wh:FlavourProfile ;
+         rdfs:label "Malty"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Maritime
+wh:Maritime rdf:type owl:NamedIndividual ,
+                     wh:FlavourProfile ;
+            rdfs:label "Maritime"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Port
+wh:Port rdf:type owl:NamedIndividual ,
+                 wh:FortifiedWineCask ;
+        rdfs:label "Port"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Rum
+wh:Rum rdf:type owl:NamedIndividual ,
+                wh:SpiritCask ;
+       rdfs:label "Rum"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Sauternes
+wh:Sauternes rdf:type owl:NamedIndividual ,
+                      wh:WineCask ;
+             rdfs:label "Sauternes"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Sherry
+wh:Sherry rdf:type owl:NamedIndividual ,
+                   wh:FortifiedWineCask ;
+          rdfs:label "Sherry"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Smoky
+wh:Smoky rdf:type owl:NamedIndividual ,
+                  wh:FlavourProfile ;
+         rdfs:label "Smoky"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Speyside
+wh:Speyside rdf:type owl:NamedIndividual ,
+                     wh:Region ;
+            rdfs:label "Speyside"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Spicy
+wh:Spicy rdf:type owl:NamedIndividual ,
+                  wh:FlavourProfile ;
+         rdfs:label "Spicy"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#VirginOak
+wh:VirginOak rdf:type owl:NamedIndividual ,
+                      wh:CaskType ;
+             rdfs:label "VirginOak"@en .
+
+
+###  https://github.com/singavarapulokeshchowdary/Ontology-/whisky#Wine
+wh:Wine rdf:type owl:NamedIndividual ,
+                 wh:WineCask ;
+        rdfs:label "Wine"@en .
+
+
+#################################################################
+#    General axioms
+#################################################################
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( wh:BlendedWhisky
+                wh:GrainWhisky
+                wh:SingleMalt
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( wh:CaskType
+                wh:Distillery
+                wh:FlavourProfile
+                wh:Region
+                wh:Whisky
+              )
+] .
+
+
+[ rdf:type owl:AllDisjointClasses ;
+  owl:members ( wh:FortifiedWineCask
+                wh:SpiritCask
+                wh:WineCask
+              )
+] .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

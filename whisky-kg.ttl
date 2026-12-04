@@ -1,0 +1,894 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema1: <http://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix wh: <https://github.com/singavarapulokeshchowdary/Ontology-/whisky#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dcterms:created a owl:AnnotationProperty .
+
+dcterms:creator a owl:AnnotationProperty .
+
+dcterms:description a owl:AnnotationProperty .
+
+dcterms:isPartOf a owl:AnnotationProperty .
+
+dcterms:license a owl:AnnotationProperty .
+
+dcterms:modified a owl:AnnotationProperty .
+
+dcterms:provenance a owl:AnnotationProperty .
+
+dcterms:source a owl:AnnotationProperty .
+
+dcterms:title a owl:AnnotationProperty .
+
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+
+xsd:date a rdfs:Datatype .
+
+skos:definition a owl:AnnotationProperty .
+
+<https://github.com/singavarapulokeshchowdary/Ontology-/whisky> a owl:Ontology ;
+    dcterms:created "2026-12-01"^^xsd:date ;
+    dcterms:creator "Singavarapu Lokesh" ;
+    dcterms:description "An OWL 2 DL ontology describing Scottish whiskies, the distilleries that produce them, the regions they are located in, the casks used for maturation and flavour profiles. Defined classes (PeatedWhisky, AgedWhisky, SherryCaskedWhisky, IslayMalt) are classified automatically by a DL reasoner."@en ;
+    dcterms:isPartOf <https://github.com/singavarapulokeshchowdary/Ontology-> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:modified "2026-12-01"^^xsd:date ;
+    dcterms:provenance "Designed in Protege. Reference data compiled from public sources (Wikipedia, Wikidata, distillery websites). AI assistance (Claude) is documented in reflective-statement.md."@en ;
+    dcterms:title "Scottish Whisky Ontology"@en ;
+    vann:preferredNamespacePrefix "wh" ;
+    vann:preferredNamespaceUri "https://github.com/singavarapulokeshchowdary/Ontology-/whisky#" ;
+    rdfs:comment "Student ID: 2616963. Coursework for CMM304 Knowledge Modelling and Reasoning, Robert Gordon University, Academic Year 2026-27."@en ;
+    owl:versionIRI <https://github.com/singavarapulokeshchowdary/Ontology-/whisky/1.1.0> ;
+    owl:versionInfo "1.1.0" .
+
+wh:AgedWhisky a owl:Class ;
+    rdfs:label "AgedWhisky"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Whisky [ a owl:Restriction ;
+                        owl:onProperty wh:ageYears ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:integer ;
+                                owl:withRestrictions ( [ xsd:minInclusive 12 ] ) ] ] ) ] ;
+    skos:definition "A whisky with an age statement of 12 years or more."@en .
+
+wh:CampbeltownDistillery a owl:Class ;
+    rdfs:label "CampbeltownDistillery"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Distillery [ a owl:Restriction ;
+                        owl:hasValue wh:Campbeltown ;
+                        owl:onProperty wh:locatedIn ] ) ] ;
+    skos:definition "A distillery located in Campbeltown."@en .
+
+wh:HighStrengthWhisky a owl:Class ;
+    rdfs:label "HighStrengthWhisky"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Whisky [ a owl:Restriction ;
+                        owl:onProperty wh:abv ;
+                        owl:someValuesFrom [ a rdfs:Datatype ;
+                                owl:onDatatype xsd:decimal ;
+                                owl:withRestrictions ( [ xsd:minInclusive 46.0 ] ) ] ] ) ] ;
+    skos:definition "A whisky bottled at 46.0 % ABV or higher."@en .
+
+wh:HighlandDistillery a owl:Class ;
+    rdfs:label "HighlandDistillery"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Distillery [ a owl:Restriction ;
+                        owl:hasValue wh:Highland ;
+                        owl:onProperty wh:locatedIn ] ) ] ;
+    skos:definition "A distillery located in Highland."@en .
+
+wh:IslandsDistillery a owl:Class ;
+    rdfs:label "IslandsDistillery"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Distillery [ a owl:Restriction ;
+                        owl:hasValue wh:Islands ;
+                        owl:onProperty wh:locatedIn ] ) ] ;
+    skos:definition "A distillery located in Islands."@en .
+
+wh:IslayDistillery a owl:Class ;
+    rdfs:label "IslayDistillery"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Distillery [ a owl:Restriction ;
+                        owl:hasValue wh:Islay ;
+                        owl:onProperty wh:locatedIn ] ) ] ;
+    skos:definition "A distillery located in Islay."@en .
+
+wh:IslayMalt a owl:Class ;
+    rdfs:label "IslayMalt"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:SingleMalt [ a owl:Restriction ;
+                        owl:onProperty wh:producedBy ;
+                        owl:someValuesFrom [ a owl:Class ;
+                                owl:intersectionOf ( wh:Distillery [ a owl:Restriction ;
+                                            owl:hasValue wh:Islay ;
+                                            owl:onProperty wh:locatedIn ] ) ] ] ) ] ;
+    skos:definition "A single malt produced by a distillery located in Islay."@en .
+
+wh:LowlandDistillery a owl:Class ;
+    rdfs:label "LowlandDistillery"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Distillery [ a owl:Restriction ;
+                        owl:hasValue wh:Lowland ;
+                        owl:onProperty wh:locatedIn ] ) ] ;
+    skos:definition "A distillery located in Lowland."@en .
+
+wh:Madeira a owl:NamedIndividual,
+        wh:FortifiedWineCask ;
+    rdfs:label "Madeira"@en .
+
+wh:MultiCaskWhisky a owl:Class ;
+    rdfs:label "MultiCaskWhisky"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Whisky [ a owl:Restriction ;
+                        owl:minQualifiedCardinality "2"^^xsd:nonNegativeInteger ;
+                        owl:onClass wh:CaskType ;
+                        owl:onProperty wh:maturedIn ] ) ] ;
+    skos:definition "A whisky matured in two or more cask types."@en .
+
+wh:PeatedWhisky a owl:Class ;
+    rdfs:label "PeatedWhisky"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Whisky [ a owl:Restriction ;
+                        owl:hasValue "Heavy" ;
+                        owl:onProperty wh:peatLevel ] ) ] ;
+    skos:definition "A whisky whose peat level is Heavy."@en .
+
+wh:Port a owl:NamedIndividual,
+        wh:FortifiedWineCask ;
+    rdfs:label "Port"@en .
+
+wh:Rum a owl:NamedIndividual,
+        wh:SpiritCask ;
+    rdfs:label "Rum"@en .
+
+wh:Sauternes a owl:NamedIndividual,
+        wh:WineCask ;
+    rdfs:label "Sauternes"@en .
+
+wh:SherryCaskedWhisky a owl:Class ;
+    rdfs:label "SherryCaskedWhisky"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Whisky [ a owl:Restriction ;
+                        owl:hasValue wh:Sherry ;
+                        owl:onProperty wh:maturedIn ] ) ] ;
+    skos:definition "A whisky matured in at least one Sherry cask."@en .
+
+wh:SmokyWhisky a owl:Class ;
+    rdfs:label "SmokyWhisky"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Whisky [ a owl:Restriction ;
+                        owl:hasValue wh:Smoky ;
+                        owl:onProperty wh:hasFlavour ] ) ] ;
+    skos:definition "A whisky with a Smoky flavour profile."@en .
+
+wh:SpeysideDistillery a owl:Class ;
+    rdfs:label "SpeysideDistillery"@en ;
+    owl:equivalentClass [ a owl:Class ;
+            owl:intersectionOf ( wh:Distillery [ a owl:Restriction ;
+                        owl:hasValue wh:Speyside ;
+                        owl:onProperty wh:locatedIn ] ) ] ;
+    skos:definition "A distillery located in Speyside."@en .
+
+wh:VirginOak a owl:NamedIndividual,
+        wh:CaskType ;
+    rdfs:label "VirginOak"@en .
+
+wh:Wine a owl:NamedIndividual,
+        wh:WineCask ;
+    rdfs:label "Wine"@en .
+
+wh:containsDistillery a owl:ObjectProperty ;
+    rdfs:label "containsDistillery"@en ;
+    owl:inverseOf wh:locatedIn .
+
+wh:distilleryName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "distilleryName"@en ;
+    rdfs:domain wh:Distillery ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema1:name .
+
+wh:foundedYear a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "foundedYear"@en ;
+    rdfs:domain wh:Distillery ;
+    rdfs:range xsd:integer .
+
+wh:whiskyName a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "whiskyName"@en ;
+    rdfs:domain wh:Whisky ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf schema1:name .
+
+wh:wikidataEntity a owl:DatatypeProperty ;
+    rdfs:label "wikidataEntity"@en ;
+    rdfs:comment "Wikidata entity URI, used for SPARQL federation."@en ;
+    rdfs:domain wh:Distillery ;
+    rdfs:range xsd:anyURI .
+
+schema1:Organization a owl:Class .
+
+schema1:Place a owl:Class .
+
+schema1:Product a owl:Class .
+
+skos:Concept a owl:Class .
+
+wh:BlendedWhisky a owl:Class ;
+    rdfs:label "BlendedWhisky"@en ;
+    rdfs:subClassOf wh:Whisky ;
+    skos:definition "A whisky blended from malt and grain whiskies."@en .
+
+wh:GrainWhisky a owl:Class ;
+    rdfs:label "GrainWhisky"@en ;
+    rdfs:subClassOf wh:Whisky ;
+    skos:definition "A whisky made mainly from grains other than malted barley."@en .
+
+wh:WHISKY01 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Lagavulin 16"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 16 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Lagavulin ;
+    wh:whiskyName "Lagavulin 16" .
+
+wh:WHISKY02 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Laphroaig 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Laphroaig ;
+    wh:whiskyName "Laphroaig 10" .
+
+wh:WHISKY03 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Ardbeg 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 46.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Ardbeg ;
+    wh:whiskyName "Ardbeg 10" .
+
+wh:WHISKY04 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Ardbeg Uigeadail"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 54.2 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Ardbeg ;
+    wh:whiskyName "Ardbeg Uigeadail" .
+
+wh:WHISKY05 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Bowmore 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Medium" ;
+    wh:producedBy wh:Bowmore ;
+    wh:whiskyName "Bowmore 12" .
+
+wh:WHISKY06 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Bruichladdich The Classic Laddie"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 50.0 ;
+    wh:hasFlavour wh:Floral,
+        wh:Maritime ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Bruichladdich ;
+    wh:whiskyName "Bruichladdich The Classic Laddie" .
+
+wh:WHISKY07 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Caol Ila 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:CaolIla ;
+    wh:whiskyName "Caol Ila 12" .
+
+wh:WHISKY08 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenfiddich 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Floral,
+        wh:Fruity ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Glenfiddich ;
+    wh:whiskyName "Glenfiddich 12" .
+
+wh:WHISKY09 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenfiddich 15"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 15 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Glenfiddich ;
+    wh:whiskyName "Glenfiddich 15" .
+
+wh:WHISKY10 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Macallan 12 Sherry Oak"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Macallan ;
+    wh:whiskyName "The Macallan 12 Sherry Oak" .
+
+wh:WHISKY11 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Macallan 18 Sherry Oak"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 18 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Macallan ;
+    wh:whiskyName "The Macallan 18 Sherry Oak" .
+
+wh:WHISKY12 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Glenlivet 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Floral,
+        wh:Fruity ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenlivet ;
+    wh:whiskyName "The Glenlivet 12" .
+
+wh:WHISKY13 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Glenlivet 18"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 18 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenlivet ;
+    wh:whiskyName "The Glenlivet 18" .
+
+wh:WHISKY14 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Balvenie DoubleWood 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Malty,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Balvenie ;
+    wh:whiskyName "The Balvenie DoubleWood 12" .
+
+wh:WHISKY15 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Aberlour 12 Double Cask"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Aberlour ;
+    wh:whiskyName "Aberlour 12 Double Cask" .
+
+wh:WHISKY16 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Talisker 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 45.8 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Medium" ;
+    wh:producedBy wh:Talisker ;
+    wh:whiskyName "Talisker 10" .
+
+wh:WHISKY17 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Highland Park 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Malty,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:HighlandPark ;
+    wh:whiskyName "Highland Park 12" .
+
+wh:WHISKY18 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Oban 14"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 14 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Maritime ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Oban ;
+    wh:whiskyName "Oban 14" .
+
+wh:WHISKY19 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Dalmore 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Dalmore ;
+    wh:whiskyName "The Dalmore 12" .
+
+wh:WHISKY20 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenmorangie The Original 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Floral,
+        wh:Fruity ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenmorangie ;
+    wh:whiskyName "Glenmorangie The Original 10" .
+
+wh:WHISKY21 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Springbank 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 46.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Malty,
+        wh:Maritime ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Springbank ;
+    wh:whiskyName "Springbank 10" .
+
+wh:WHISKY22 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glen Scotia Double Cask"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 46.0 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Malty ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:GlenScotia ;
+    wh:whiskyName "Glen Scotia Double Cask" .
+
+wh:WHISKY23 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Auchentoshan Three Wood"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Auchentoshan ;
+    wh:whiskyName "Auchentoshan Three Wood" .
+
+wh:WHISKY24 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenkinchie 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Floral,
+        wh:Malty ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenkinchie ;
+    wh:whiskyName "Glenkinchie 12" .
+
+wh:abv a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "abv"@en ;
+    rdfs:comment "Alcohol by volume, as a percentage."@en ;
+    rdfs:domain wh:Whisky ;
+    rdfs:range xsd:decimal .
+
+wh:ageYears a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "ageYears"@en ;
+    rdfs:comment "Age statement in years."@en ;
+    rdfs:domain wh:Whisky ;
+    rdfs:range xsd:integer .
+
+wh:hasFlavour a owl:ObjectProperty ;
+    rdfs:label "hasFlavour"@en ;
+    rdfs:domain wh:Whisky ;
+    rdfs:range wh:FlavourProfile .
+
+wh:peatLevel a owl:DatatypeProperty,
+        owl:FunctionalProperty ;
+    rdfs:label "peatLevel"@en ;
+    rdfs:comment "One of: Unpeated, Light, Medium, Heavy."@en ;
+    rdfs:domain wh:Whisky ;
+    rdfs:range [ a rdfs:Datatype ;
+            owl:oneOf [ a rdf:List ;
+                    rdf:first "Heavy" ;
+                    rdf:rest [ a rdf:List ;
+                            rdf:first "Light" ;
+                            rdf:rest [ a rdf:List ;
+                                    rdf:first "Medium" ;
+                                    rdf:rest [ a rdf:List ;
+                                            rdf:first "Unpeated" ;
+                                            rdf:rest () ] ] ] ] ] .
+
+wh:produces a owl:ObjectProperty ;
+    rdfs:label "produces"@en .
+
+schema1:name a owl:DatatypeProperty .
+
+wh:Aberlour a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Aberlour"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Aberlour" ;
+    wh:foundedYear 1879 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Auchentoshan a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Auchentoshan"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Auchentoshan" ;
+    wh:foundedYear 1823 ;
+    wh:locatedIn wh:Lowland .
+
+wh:Balvenie a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Balvenie"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Balvenie" ;
+    wh:foundedYear 1892 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Bowmore a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Bowmore"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Bowmore" ;
+    wh:foundedYear 1779 ;
+    wh:locatedIn wh:Islay .
+
+wh:Bruichladdich a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Bruichladdich"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Bruichladdich" ;
+    wh:foundedYear 1881 ;
+    wh:locatedIn wh:Islay .
+
+wh:CaolIla a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Caol Ila"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Caol Ila" ;
+    wh:foundedYear 1846 ;
+    wh:locatedIn wh:Islay .
+
+wh:Dalmore a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Dalmore"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Dalmore" ;
+    wh:foundedYear 1839 ;
+    wh:locatedIn wh:Highland .
+
+wh:GlenScotia a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glen Scotia"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glen Scotia" ;
+    wh:foundedYear 1832 ;
+    wh:locatedIn wh:Campbeltown .
+
+wh:Glenkinchie a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glenkinchie"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glenkinchie" ;
+    wh:foundedYear 1825 ;
+    wh:locatedIn wh:Lowland .
+
+wh:Glenmorangie a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glenmorangie"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glenmorangie" ;
+    wh:foundedYear 1843 ;
+    wh:locatedIn wh:Highland .
+
+wh:HighlandPark a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Highland Park"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Highland Park" ;
+    wh:foundedYear 1798 ;
+    wh:locatedIn wh:Islands .
+
+wh:Lagavulin a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Lagavulin"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Lagavulin" ;
+    wh:foundedYear 1816 ;
+    wh:locatedIn wh:Islay .
+
+wh:Laphroaig a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Laphroaig"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Laphroaig" ;
+    wh:foundedYear 1815 ;
+    wh:locatedIn wh:Islay .
+
+wh:Oban a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Oban"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Oban" ;
+    wh:foundedYear 1794 ;
+    wh:locatedIn wh:Highland .
+
+wh:Springbank a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Springbank"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Springbank" ;
+    wh:foundedYear 1828 ;
+    wh:locatedIn wh:Campbeltown .
+
+wh:Talisker a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Talisker"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Talisker" ;
+    wh:foundedYear 1830 ;
+    wh:locatedIn wh:Islands .
+
+wh:maturedIn a owl:ObjectProperty ;
+    rdfs:label "maturedIn"@en ;
+    rdfs:domain wh:Whisky ;
+    rdfs:range wh:CaskType .
+
+wh:producedBy a owl:ObjectProperty ;
+    rdfs:label "producedBy"@en ;
+    rdfs:domain wh:Whisky ;
+    rdfs:range wh:Distillery ;
+    owl:inverseOf wh:produces .
+
+wh:Ardbeg a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Ardbeg"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Ardbeg" ;
+    wh:foundedYear 1815 ;
+    wh:locatedIn wh:Islay .
+
+wh:Campbeltown a owl:NamedIndividual,
+        wh:Region ;
+    rdfs:label "Campbeltown"@en .
+
+wh:Glenfiddich a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glenfiddich"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glenfiddich" ;
+    wh:foundedYear 1887 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Glenlivet a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Glenlivet"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Glenlivet" ;
+    wh:foundedYear 1824 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Islands a owl:NamedIndividual,
+        wh:Region ;
+    rdfs:label "Islands"@en .
+
+wh:Lowland a owl:NamedIndividual,
+        wh:Region ;
+    rdfs:label "Lowland"@en .
+
+wh:Macallan a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Macallan"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Macallan" ;
+    wh:foundedYear 1824 ;
+    wh:locatedIn wh:Speyside .
+
+wh:SpiritCask a owl:Class ;
+    rdfs:label "SpiritCask"@en ;
+    rdfs:subClassOf wh:CaskType ;
+    skos:definition "A cask previously holding a spirit (ex-Bourbon, Rum)."@en .
+
+wh:WineCask a owl:Class ;
+    rdfs:label "WineCask"@en ;
+    rdfs:subClassOf wh:CaskType ;
+    skos:definition "A cask previously holding a table or dessert wine."@en .
+
+wh:FortifiedWineCask a owl:Class ;
+    rdfs:label "FortifiedWineCask"@en ;
+    rdfs:subClassOf wh:CaskType ;
+    skos:definition "A cask previously holding a fortified wine (Sherry, Port, Madeira)."@en .
+
+wh:Highland a owl:NamedIndividual,
+        wh:Region ;
+    rdfs:label "Highland"@en .
+
+wh:Floral a owl:NamedIndividual,
+        wh:FlavourProfile ;
+    rdfs:label "Floral"@en .
+
+wh:Malty a owl:NamedIndividual,
+        wh:FlavourProfile ;
+    rdfs:label "Malty"@en .
+
+wh:Speyside a owl:NamedIndividual,
+        wh:Region ;
+    rdfs:label "Speyside"@en .
+
+wh:CaskType a owl:Class ;
+    rdfs:label "CaskType"@en ;
+    skos:definition "The kind of cask a whisky is matured in."@en .
+
+wh:FlavourProfile a owl:Class ;
+    rdfs:label "FlavourProfile"@en ;
+    rdfs:subClassOf skos:Concept ;
+    skos:definition "A flavour descriptor used to characterise a whisky."@en .
+
+wh:Islay a owl:NamedIndividual,
+        wh:Region ;
+    rdfs:label "Islay"@en .
+
+wh:Maritime a owl:NamedIndividual,
+        wh:FlavourProfile ;
+    rdfs:label "Maritime"@en .
+
+wh:Smoky a owl:NamedIndividual,
+        wh:FlavourProfile ;
+    rdfs:label "Smoky"@en .
+
+wh:Region a owl:Class ;
+    rdfs:label "Region"@en ;
+    rdfs:subClassOf schema1:Place ;
+    skos:definition "A Scotch whisky producing region."@en .
+
+wh:Spicy a owl:NamedIndividual,
+        wh:FlavourProfile ;
+    rdfs:label "Spicy"@en .
+
+wh:locatedIn a owl:ObjectProperty ;
+    rdfs:label "locatedIn"@en ;
+    rdfs:domain wh:Distillery ;
+    rdfs:range wh:Region .
+
+wh:Fruity a owl:NamedIndividual,
+        wh:FlavourProfile ;
+    rdfs:label "Fruity"@en .
+
+wh:Sherry a owl:NamedIndividual,
+        wh:FortifiedWineCask ;
+    rdfs:label "Sherry"@en .
+
+wh:Whisky a owl:Class ;
+    rdfs:label "Whisky"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass wh:Distillery ;
+            owl:onProperty wh:producedBy ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        schema1:Product ;
+    skos:definition "A bottled Scotch whisky product."@en .
+
+wh:ExBourbon a owl:NamedIndividual,
+        wh:SpiritCask ;
+    rdfs:label "ExBourbon"@en .
+
+wh:SingleMalt a owl:Class ;
+    rdfs:label "SingleMalt"@en ;
+    rdfs:subClassOf wh:Whisky ;
+    skos:definition "A whisky made from malted barley at a single distillery."@en .
+
+wh:Distillery a owl:Class ;
+    rdfs:label "Distillery"@en ;
+    rdfs:subClassOf [ a owl:Restriction ;
+            owl:onClass wh:Region ;
+            owl:onProperty wh:locatedIn ;
+            owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ],
+        schema1:Organization ;
+    skos:definition "A site where whisky is distilled."@en .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( wh:WHISKY01 wh:WHISKY02 wh:WHISKY03 wh:WHISKY04 wh:WHISKY05 wh:WHISKY06 wh:WHISKY07 wh:WHISKY08 wh:WHISKY09 wh:WHISKY10 wh:WHISKY11 wh:WHISKY12 wh:WHISKY13 wh:WHISKY14 wh:WHISKY15 wh:WHISKY16 wh:WHISKY17 wh:WHISKY18 wh:WHISKY19 wh:WHISKY20 wh:WHISKY21 wh:WHISKY22 wh:WHISKY23 wh:WHISKY24 ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( wh:Lagavulin wh:Laphroaig wh:Ardbeg wh:Bowmore wh:Bruichladdich wh:CaolIla wh:Glenfiddich wh:Macallan wh:Glenlivet wh:Balvenie wh:Aberlour wh:Talisker wh:HighlandPark wh:Oban wh:Dalmore wh:Glenmorangie wh:Springbank wh:GlenScotia wh:Auchentoshan wh:Glenkinchie ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wh:BlendedWhisky wh:GrainWhisky wh:SingleMalt ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wh:CaskType wh:Distillery wh:FlavourProfile wh:Region wh:Whisky ) .
+
+[] a owl:AllDisjointClasses ;
+    owl:members ( wh:FortifiedWineCask wh:SpiritCask wh:WineCask ) .
+

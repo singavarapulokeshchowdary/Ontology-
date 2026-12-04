@@ -1,0 +1,500 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix wh: <https://github.com/singavarapulokeshchowdary/Ontology-/whisky#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://github.com/singavarapulokeshchowdary/Ontology-/whisky-data> a owl:Ontology ;
+    dcterms:created "2026-12-02"^^xsd:date ;
+    dcterms:creator "Singavarapu Lokesh" ;
+    dcterms:title "Scottish Whisky Knowledge Graph (individuals)"@en ;
+    rdfs:comment "Student ID 2616963, CMM304 Knowledge Modelling and Reasoning, RGU 2026-27"@en ;
+    owl:imports <https://github.com/singavarapulokeshchowdary/Ontology-/whisky> .
+
+wh:WHISKY01 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Lagavulin 16"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 16 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Lagavulin ;
+    wh:whiskyName "Lagavulin 16" .
+
+wh:WHISKY02 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Laphroaig 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Laphroaig ;
+    wh:whiskyName "Laphroaig 10" .
+
+wh:WHISKY03 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Ardbeg 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 46.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Ardbeg ;
+    wh:whiskyName "Ardbeg 10" .
+
+wh:WHISKY04 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Ardbeg Uigeadail"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 54.2 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:Ardbeg ;
+    wh:whiskyName "Ardbeg Uigeadail" .
+
+wh:WHISKY05 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Bowmore 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Medium" ;
+    wh:producedBy wh:Bowmore ;
+    wh:whiskyName "Bowmore 12" .
+
+wh:WHISKY06 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Bruichladdich The Classic Laddie"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 50.0 ;
+    wh:hasFlavour wh:Floral,
+        wh:Maritime ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Bruichladdich ;
+    wh:whiskyName "Bruichladdich The Classic Laddie" .
+
+wh:WHISKY07 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Caol Ila 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Heavy" ;
+    wh:producedBy wh:CaolIla ;
+    wh:whiskyName "Caol Ila 12" .
+
+wh:WHISKY08 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenfiddich 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Floral,
+        wh:Fruity ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Glenfiddich ;
+    wh:whiskyName "Glenfiddich 12" .
+
+wh:WHISKY09 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenfiddich 15"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 15 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Glenfiddich ;
+    wh:whiskyName "Glenfiddich 15" .
+
+wh:WHISKY10 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Macallan 12 Sherry Oak"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Macallan ;
+    wh:whiskyName "The Macallan 12 Sherry Oak" .
+
+wh:WHISKY11 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Macallan 18 Sherry Oak"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 18 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Macallan ;
+    wh:whiskyName "The Macallan 18 Sherry Oak" .
+
+wh:WHISKY12 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Glenlivet 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Floral,
+        wh:Fruity ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenlivet ;
+    wh:whiskyName "The Glenlivet 12" .
+
+wh:WHISKY13 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Glenlivet 18"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 18 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenlivet ;
+    wh:whiskyName "The Glenlivet 18" .
+
+wh:WHISKY14 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Balvenie DoubleWood 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Malty,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Balvenie ;
+    wh:whiskyName "The Balvenie DoubleWood 12" .
+
+wh:WHISKY15 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Aberlour 12 Double Cask"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Aberlour ;
+    wh:whiskyName "Aberlour 12 Double Cask" .
+
+wh:WHISKY16 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Talisker 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 45.8 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Maritime,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Medium" ;
+    wh:producedBy wh:Talisker ;
+    wh:whiskyName "Talisker 10" .
+
+wh:WHISKY17 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Highland Park 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Malty,
+        wh:Smoky ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:HighlandPark ;
+    wh:whiskyName "Highland Park 12" .
+
+wh:WHISKY18 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Oban 14"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 14 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Maritime ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Oban ;
+    wh:whiskyName "Oban 14" .
+
+wh:WHISKY19 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "The Dalmore 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Dalmore ;
+    wh:whiskyName "The Dalmore 12" .
+
+wh:WHISKY20 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenmorangie The Original 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 40.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Floral,
+        wh:Fruity ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenmorangie ;
+    wh:whiskyName "Glenmorangie The Original 10" .
+
+wh:WHISKY21 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Springbank 10"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 46.0 ;
+    wh:ageYears 10 ;
+    wh:hasFlavour wh:Malty,
+        wh:Maritime ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:Springbank ;
+    wh:whiskyName "Springbank 10" .
+
+wh:WHISKY22 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glen Scotia Double Cask"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 46.0 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Malty ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Light" ;
+    wh:producedBy wh:GlenScotia ;
+    wh:whiskyName "Glen Scotia Double Cask" .
+
+wh:WHISKY23 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Auchentoshan Three Wood"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:hasFlavour wh:Fruity,
+        wh:Spicy ;
+    wh:maturedIn wh:ExBourbon,
+        wh:Sherry ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Auchentoshan ;
+    wh:whiskyName "Auchentoshan Three Wood" .
+
+wh:WHISKY24 a owl:NamedIndividual,
+        wh:SingleMalt ;
+    rdfs:label "Glenkinchie 12"@en ;
+    dcterms:source "Distillery product page (verify)" ;
+    wh:abv 43.0 ;
+    wh:ageYears 12 ;
+    wh:hasFlavour wh:Floral,
+        wh:Malty ;
+    wh:maturedIn wh:ExBourbon ;
+    wh:peatLevel "Unpeated" ;
+    wh:producedBy wh:Glenkinchie ;
+    wh:whiskyName "Glenkinchie 12" .
+
+wh:Aberlour a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Aberlour"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Aberlour" ;
+    wh:foundedYear 1879 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Auchentoshan a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Auchentoshan"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Auchentoshan" ;
+    wh:foundedYear 1823 ;
+    wh:locatedIn wh:Lowland .
+
+wh:Balvenie a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Balvenie"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Balvenie" ;
+    wh:foundedYear 1892 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Bowmore a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Bowmore"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Bowmore" ;
+    wh:foundedYear 1779 ;
+    wh:locatedIn wh:Islay .
+
+wh:Bruichladdich a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Bruichladdich"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Bruichladdich" ;
+    wh:foundedYear 1881 ;
+    wh:locatedIn wh:Islay .
+
+wh:CaolIla a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Caol Ila"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Caol Ila" ;
+    wh:foundedYear 1846 ;
+    wh:locatedIn wh:Islay .
+
+wh:Dalmore a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Dalmore"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Dalmore" ;
+    wh:foundedYear 1839 ;
+    wh:locatedIn wh:Highland .
+
+wh:GlenScotia a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glen Scotia"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glen Scotia" ;
+    wh:foundedYear 1832 ;
+    wh:locatedIn wh:Campbeltown .
+
+wh:Glenkinchie a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glenkinchie"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glenkinchie" ;
+    wh:foundedYear 1825 ;
+    wh:locatedIn wh:Lowland .
+
+wh:Glenmorangie a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glenmorangie"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glenmorangie" ;
+    wh:foundedYear 1843 ;
+    wh:locatedIn wh:Highland .
+
+wh:HighlandPark a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Highland Park"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Highland Park" ;
+    wh:foundedYear 1798 ;
+    wh:locatedIn wh:Islands .
+
+wh:Lagavulin a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Lagavulin"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Lagavulin" ;
+    wh:foundedYear 1816 ;
+    wh:locatedIn wh:Islay .
+
+wh:Laphroaig a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Laphroaig"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Laphroaig" ;
+    wh:foundedYear 1815 ;
+    wh:locatedIn wh:Islay .
+
+wh:Oban a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Oban"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Oban" ;
+    wh:foundedYear 1794 ;
+    wh:locatedIn wh:Highland .
+
+wh:Springbank a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Springbank"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Springbank" ;
+    wh:foundedYear 1828 ;
+    wh:locatedIn wh:Campbeltown .
+
+wh:Talisker a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Talisker"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Talisker" ;
+    wh:foundedYear 1830 ;
+    wh:locatedIn wh:Islands .
+
+wh:Ardbeg a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Ardbeg"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Ardbeg" ;
+    wh:foundedYear 1815 ;
+    wh:locatedIn wh:Islay .
+
+wh:Glenfiddich a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "Glenfiddich"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "Glenfiddich" ;
+    wh:foundedYear 1887 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Glenlivet a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Glenlivet"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Glenlivet" ;
+    wh:foundedYear 1824 ;
+    wh:locatedIn wh:Speyside .
+
+wh:Macallan a owl:NamedIndividual,
+        wh:Distillery ;
+    rdfs:label "The Macallan"@en ;
+    dcterms:source "Distillery official website; Wikipedia (verify)" ;
+    wh:distilleryName "The Macallan" ;
+    wh:foundedYear 1824 ;
+    wh:locatedIn wh:Speyside .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( wh:WHISKY01 wh:WHISKY02 wh:WHISKY03 wh:WHISKY04 wh:WHISKY05 wh:WHISKY06 wh:WHISKY07 wh:WHISKY08 wh:WHISKY09 wh:WHISKY10 wh:WHISKY11 wh:WHISKY12 wh:WHISKY13 wh:WHISKY14 wh:WHISKY15 wh:WHISKY16 wh:WHISKY17 wh:WHISKY18 wh:WHISKY19 wh:WHISKY20 wh:WHISKY21 wh:WHISKY22 wh:WHISKY23 wh:WHISKY24 ) .
+
+[] a owl:AllDifferent ;
+    owl:distinctMembers ( wh:Lagavulin wh:Laphroaig wh:Ardbeg wh:Bowmore wh:Bruichladdich wh:CaolIla wh:Glenfiddich wh:Macallan wh:Glenlivet wh:Balvenie wh:Aberlour wh:Talisker wh:HighlandPark wh:Oban wh:Dalmore wh:Glenmorangie wh:Springbank wh:GlenScotia wh:Auchentoshan wh:Glenkinchie ) .
+
