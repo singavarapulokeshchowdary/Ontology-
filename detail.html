@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ w.name }}</h2>
+<p>Type: {{ w.type }}<br>Age: {{ w.age or 'No age statement' }}<br>ABV: {{ w.abv }}<br>Peat: {{ w.peat }}<br>
+Distillery: {{ w.dist }} ({{ w.region }})<br>Casks: {{ w.casks|join(', ') }}<br>Flavours: {{ w.flavours|join(', ') }}</p>
+<a href="/edit/{{ w.id }}">Edit</a>
+<form method="post" action="/delete/{{ w.id }}" style="display:inline" onsubmit="return confirm('Delete?')"><button>Delete</button></form>
+{% endblock %}

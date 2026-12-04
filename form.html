@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+<h2>{{ 'Edit ' + w.name if w else 'Add whisky' }}</h2>
+<form method="post">
+ Name <input name="name" value="{{ w.name if w }}" required><br>
+ Type <select name="type">{% for t in ['SingleMalt','BlendedWhisky','GrainWhisky'] %}
+  <option {{ 'selected' if w and w.type==t }}>{{ t }}</option>{% endfor %}</select><br>
+ Age (blank if none) <input name="age" type="number" value="{{ w.age if w and w.age }}"><br>
+ ABV <input name="abv" value="{{ w.abv if w }}" required><br>
+ Peat <select name="peat">{% for p in ['Unpeated','Light','Medium','Heavy'] %}
+  <option {{ 'selected' if w and w.peat==p }}>{{ p }}</option>{% endfor %}</select><br>
+ Distillery <select name="distillery">{% for d in dists %}
+  <option value="{{ d.id }}" {{ 'selected' if w and w.did==d.id }}>{{ d.name }}</option>{% endfor %}</select><br>
+ Casks {% for c in casks %}<label><input type="checkbox" name="casks" value="{{ c.id }}"
+  {{ 'checked' if w and c.id in w.casks }}>{{ c.id }}</label> {% endfor %}<br>
+ Flavours {% for f in flavours %}<label><input type="checkbox" name="flavours" value="{{ f.id }}"
+  {{ 'checked' if w and f.id in w.flavours }}>{{ f.id }}</label> {% endfor %}<br>
+ <button>Save</button>
+</form>{% endblock %}

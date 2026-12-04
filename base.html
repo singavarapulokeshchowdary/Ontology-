@@ -1,0 +1,10 @@
+<!doctype html>
+<title>Scottish Whisky KG</title>
+<style>
+ body{font-family:sans-serif;max-width:900px;margin:2rem auto;padding:0 1rem}
+ table{border-collapse:collapse;width:100%} td,th{border-bottom:1px solid #ddd;padding:6px;text-align:left}
+ .flash{background:#fff3cd;padding:8px;margin:8px 0}
+</style>
+<h1><a href="/">Scottish Whisky Knowledge Graph</a></h1>
+{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}

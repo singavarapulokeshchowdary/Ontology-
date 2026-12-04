@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<form>Search: <input name="q" value="{{ q }}"> <button>Go</button> <a href="/add">+ Add whisky</a></form>
+<table><tr><th>Name</th><th>Age</th><th>ABV</th><th>Peat</th><th>Distillery</th><th>Region</th></tr>
+{% for r in rows %}<tr><td><a href="/whisky/{{ r.id }}">{{ r.name }}</a></td><td>{{ r.age or 'NAS' }}</td>
+<td>{{ r.abv }}</td><td>{{ r.peat }}</td><td>{{ r.dist }}</td><td>{{ r.region }}</td></tr>{% endfor %}</table>
+{% endblock %}
